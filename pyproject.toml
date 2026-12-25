@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77", "torch>=2.4"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnnsparse"
+version = "0.1.0.dev0"
+description = "CSR sparse kernels (SpMM, gather, scatter-add) for PyTorch"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Bhavya Bansal" }]
+dependencies = ["torch>=2.4", "numpy"]
+
+[project.optional-dependencies]
+test = ["pytest", "hypothesis", "scipy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "error",
+    "ignore:Sparse CSR tensor support is in beta:UserWarning",
+    "ignore:Sparse invariant checks:UserWarning",
+]
+markers = [
+    "slow: large-scale tests (deselect with -m 'not slow')",
+    "cuda: needs a GPU and a CUDA build",
+    "float32_only: do not repeat this test in float64",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I"]

@@ -1,0 +1,15 @@
+_porting/
+__pycache__/
+*.pyc
+*.so
+/build/
+/dist/
+*.egg-info/
+.venv/
+.pytest_cache/
+.hypothesis/
+# Datasets only: anchored so src/gnnsparse/data/ (the loader package) stays tracked.
+/data/
+/bench/results/raw/
+/bench/figures/
+.DS_Store
