@@ -13,3 +13,4 @@ __pycache__/
 /bench/results/raw/
 /bench/figures/
 .DS_Store
+/runs/

@@ -31,8 +31,8 @@ def _check_no_grad(**tensors: Optional[Tensor]) -> None:
     for name, t in tensors.items():
         if t is not None and t.requires_grad:
             raise RuntimeError(
-                f"{name} requires grad, but this op has no gradient rule; "
-                "detach it or call the op under torch.no_grad()"
+                f"{name} requires grad, but gnnsparse.ops does not record gradients; "
+                "use the function of the same name in gnnsparse, or detach the input"
             )
 
 
