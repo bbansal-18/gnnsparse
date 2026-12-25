@@ -22,7 +22,10 @@ _INDEX_DTYPES = (torch.int32, torch.int64)
 # ------------------------------------------------------------------ argument checks
 def _check_device(device: torch.device) -> None:
     if device.type != "cpu" and not (device.type == "cuda" and _C.has_cuda):
-        raise NotImplementedError(f"this build of gnnsparse has no kernels for device '{device}'")
+        hint = "; reinstall it where nvcc is available" if device.type == "cuda" else ""
+        raise NotImplementedError(
+            f"this build of gnnsparse has no kernels for device '{device}'{hint}"
+        )
 
 
 def _check_no_grad(**tensors: Optional[Tensor]) -> None:
@@ -61,7 +64,7 @@ def _check_index(idx, device: torch.device) -> None:
 def _check_index_range(idx: Tensor, bound: int) -> None:
     if idx.numel() == 0:
         return
-    lo, hi = (int(v) for v in torch.aminmax(idx))
+    lo, hi = torch.stack(torch.aminmax(idx)).tolist()  # one transfer from a GPU, not two
     if lo < 0 or hi >= bound:
         raise ValueError(f"idx out of range [0, {bound}): min={lo}, max={hi}")
 

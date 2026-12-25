@@ -4,17 +4,23 @@ CSR sparse kernels (SpMM, gather, scatter-add) for PyTorch tensors, written as a
 with custom gradient rules, plus a LightGCN recommender built on them.
 
 **Status: in development.** The CPU kernels, gradients and LightGCN training work. The CUDA
-build, benchmarks and full Gowalla results are not in place yet.
+kernels are written but not yet tested on a GPU. Benchmarks and full Gowalla results are not
+in place yet.
 
 ## Install from source
 
 Needs Python 3.10+, PyTorch and a C++17 compiler. Install PyTorch first, then:
 
 ```bash
+pip install "setuptools>=77,<82" wheel
 pip install --no-build-isolation -e ".[test]"
 ```
 
 `--no-build-isolation` makes the extension compile against the PyTorch you already have.
+
+The CUDA kernels are built when PyTorch sees a GPU and `nvcc` is installed. Set
+`GNNSPARSE_CUDA=1` to require them or `GNNSPARSE_CUDA=0` to leave them out.
+`gnnsparse._C.has_cuda` tells you which build you have.
 
 ## Example
 
@@ -42,5 +48,7 @@ settings; for Gowalla itself, download `gowalla` and leave out `--dataset` and `
 ## Test
 
 ```bash
-pytest -m "not cuda"
+pytest
 ```
+
+Tests marked `cuda` are skipped unless there is a GPU and a CUDA build.

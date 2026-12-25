@@ -169,3 +169,55 @@ def test_scatter_add_accumulates_into_out():
     expect = base.copy()
     np.add.at(expect, ix, S)
     np.testing.assert_allclose(out.cpu().numpy(), expect, rtol=1e-4, atol=1e-4)
+
+
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+@pytest.mark.parametrize("index_dtype", [torch.int32, torch.int64])
+def test_every_dtype_combination(dtype, index_dtype):
+    """Each kernel is compiled four times; long and short rows, F across a tile boundary."""
+    rng = np.random.default_rng(14)
+    n = 500
+    rows = np.concatenate([np.repeat([3, 77], 400), rng.integers(0, n, 2_000)])
+    coo = (rows, rng.integers(0, n, rows.size), rng.standard_normal(rows.size), (n, n))
+    X = torch.randn(n, 70, dtype=dtype)
+    idx = torch.randint(0, n, (3_000,), dtype=index_dtype)
+    src = torch.randn(3_000, 70, dtype=dtype)
+    got, ref = [], []
+    for device, res in ((CUDA, got), (CPU, ref)):
+        A = CSRMatrix.from_coo(*coo, device, dtype, index_dtype)
+        i = idx.to(device)
+        res += [spmm(A, X.to(device)), gather(X.to(device), i), scatter_add(src.to(device), i, n)]
+    tol = 1e4 * torch.finfo(dtype).eps
+    for g, r in zip(got, ref):
+        assert g.dtype == dtype
+        torch.testing.assert_close(g.cpu(), r, rtol=tol, atol=tol)
+
+
+def test_deterministic_mode_rejects_only_scatter_add():
+    """torch.use_deterministic_algorithms(True) must not be ignored silently."""
+    A = _power_law_csr(50, 300, 15, CUDA)
+    X, idx = torch.ones(50, 3, device=CUDA), torch.zeros(50, dtype=torch.int64, device=CUDA)
+    torch.use_deterministic_algorithms(True)
+    try:
+        spmm(A, X)
+        gather(X, idx)
+        with pytest.raises(RuntimeError, match="deterministic"):
+            scatter_add(X, idx, 50)
+    finally:
+        torch.use_deterministic_algorithms(False)
+
+
+def test_ops_run_in_order_on_the_current_stream():
+    """The kernels must queue behind earlier work on PyTorch's current stream."""
+    A = CSRMatrix.from_coo(np.arange(100), np.arange(100), shape=(100, 100), device=CUDA)
+    stream = torch.cuda.Stream()
+    M = torch.randn(3_000, 3_000, device=CUDA)
+    torch.cuda.synchronize()
+    with torch.cuda.stream(stream):
+        X = torch.zeros(100, 4, device=CUDA)
+        for _ in range(20):  # keep the stream busy so that running early would read zeros
+            M = M @ M / 3_000
+        X += 1 + 0 * M[:100, :4].nan_to_num(0, 0, 0)
+        Y = spmm(A, X)
+    stream.synchronize()
+    assert torch.equal(Y, torch.ones_like(Y))

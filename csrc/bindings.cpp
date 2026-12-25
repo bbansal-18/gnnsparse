@@ -2,25 +2,58 @@
 // written in place and returned. gnnsparse/ops.py validates arguments and gives the
 // user-facing error messages. The checks here only guard against memory errors from a
 // direct call; index values are not checked.
+#include <ATen/Context.h>
 #include <ATen/Dispatch.h>
 #include <ATen/Parallel.h>
 #include <pybind11/stl.h>
 #include <torch/extension.h>
 
+#include <atomic>
 #include <optional>
 
 #include "cpu/kernels.h"
+#ifdef GNNSPARSE_WITH_CUDA
+#include <c10/cuda/CUDAGuard.h>
+#include <c10/cuda/CUDAStream.h>
+
+#include "cuda/kernels.h"
+#endif
 
 namespace {
 
 using at::Tensor;
 using OptTensor = std::optional<Tensor>;
 
+#ifdef GNNSPARSE_WITH_CUDA
+constexpr bool kHasCuda = true;
+#else
+constexpr bool kHasCuda = false;
+#endif
+
+// Calls the CPU or the CUDA kernel with the given arguments. The CUDA one runs on the
+// tensors' device and on PyTorch's current stream, so it is ordered with PyTorch's own ops.
+#ifdef GNNSPARSE_WITH_CUDA
+#define GNNSPARSE_CALL(device, kernel, ...)                                           \
+  if ((device).is_cuda()) {                                                           \
+    c10::cuda::CUDAGuard guard(device);                                               \
+    gnnsparse::cuda::kernel(__VA_ARGS__, c10::cuda::getCurrentCUDAStream().stream()); \
+  } else {                                                                            \
+    gnnsparse::cpu::kernel(__VA_ARGS__);                                              \
+  }
+#else
+#define GNNSPARSE_CALL(device, kernel, ...) gnnsparse::cpu::kernel(__VA_ARGS__);
+#endif
+
 void check_dense(const Tensor& t, const char* name) {
-  TORCH_CHECK(t.device().is_cpu(), name, ": gnnsparse was built without support for device ",
-              t.device());
+  TORCH_CHECK(t.is_cpu() || (kHasCuda && t.is_cuda()), name,
+              ": gnnsparse was built without support for device ", t.device());
   TORCH_CHECK(t.layout() == at::kStrided && t.is_contiguous() && !t.is_neg(), name,
               " must be a contiguous strided tensor");
+}
+
+void check_same_device(const Tensor& t, const Tensor& other, const char* name) {
+  TORCH_CHECK(t.device() == other.device(), name, " is on ", t.device(), ", expected ",
+              other.device());
 }
 
 void check_matrix(const Tensor& t, const char* name) {
@@ -38,6 +71,7 @@ Tensor prepare_out(const OptTensor& out, int64_t rows, int64_t cols, const Tenso
   if (!out.has_value())
     return zero ? at::zeros({rows, cols}, like.options()) : at::empty({rows, cols}, like.options());
   check_matrix(*out, "out");
+  check_same_device(*out, like, "out");
   TORCH_CHECK(out->size(0) == rows && out->size(1) == cols, "out has the wrong shape");
   TORCH_CHECK(out->scalar_type() == like.scalar_type(), "out has the wrong dtype");
   // The kernels write through raw pointers, so tell autograd that `out` changed.
@@ -51,6 +85,9 @@ Tensor spmm(const Tensor& indptr, const Tensor& indices, const Tensor& values, c
   check_vector(indices, "indices");
   check_vector(values, "values");
   check_matrix(X, "X");
+  check_same_device(indptr, X, "indptr");
+  check_same_device(indices, X, "indices");
+  check_same_device(values, X, "values");
   TORCH_CHECK(indptr.numel() >= 1, "indptr must not be empty");
   TORCH_CHECK(indices.numel() == values.numel(), "indices and values must have equal length");
   TORCH_CHECK(indptr.scalar_type() == indices.scalar_type(), "indptr/indices dtype mismatch");
@@ -61,10 +98,11 @@ Tensor spmm(const Tensor& indptr, const Tensor& indices, const Tensor& values, c
   AT_DISPATCH_FLOATING_TYPES(X.scalar_type(), "gnnsparse::spmm", [&] {
     AT_DISPATCH_INDEX_TYPES(indices.scalar_type(), "gnnsparse::spmm", [&] {
       const index_t* ip = indptr.const_data_ptr<index_t>();
-      TORCH_CHECK(ip[0] == 0 && ip[n_rows] == indices.numel(), "indptr must span [0, nnz]");
-      gnnsparse::cpu::spmm_csr<scalar_t, index_t>(
-          ip, indices.const_data_ptr<index_t>(), values.const_data_ptr<scalar_t>(),
-          X.const_data_ptr<scalar_t>(), out.mutable_data_ptr<scalar_t>(), n_rows, F);
+      if (X.is_cpu())  // reading device memory here would stall the GPU on every call
+        TORCH_CHECK(ip[0] == 0 && ip[n_rows] == indices.numel(), "indptr must span [0, nnz]");
+      GNNSPARSE_CALL(X.device(), spmm_csr, ip, indices.const_data_ptr<index_t>(),
+                     values.const_data_ptr<scalar_t>(), X.const_data_ptr<scalar_t>(),
+                     out.mutable_data_ptr<scalar_t>(), n_rows, F)
     });
   });
   return out;
@@ -73,14 +111,14 @@ Tensor spmm(const Tensor& indptr, const Tensor& indices, const Tensor& values, c
 Tensor gather(const Tensor& X, const Tensor& idx, const OptTensor& out_) {
   check_matrix(X, "X");
   check_vector(idx, "idx");
+  check_same_device(idx, X, "idx");
   const int64_t M = idx.numel(), F = X.size(1);
   Tensor out = prepare_out(out_, M, F, X, /*zero=*/false);
   if (M == 0 || F == 0) return out;
   AT_DISPATCH_FLOATING_TYPES(X.scalar_type(), "gnnsparse::gather", [&] {
     AT_DISPATCH_INDEX_TYPES(idx.scalar_type(), "gnnsparse::gather", [&] {
-      gnnsparse::cpu::gather_rows<scalar_t, index_t>(X.const_data_ptr<scalar_t>(),
-                                                     idx.const_data_ptr<index_t>(),
-                                                     out.mutable_data_ptr<scalar_t>(), M, F);
+      GNNSPARSE_CALL(X.device(), gather_rows, X.const_data_ptr<scalar_t>(),
+                     idx.const_data_ptr<index_t>(), out.mutable_data_ptr<scalar_t>(), M, F)
     });
   });
   return out;
@@ -89,15 +127,17 @@ Tensor gather(const Tensor& X, const Tensor& idx, const OptTensor& out_) {
 Tensor scatter_add(const Tensor& src, const Tensor& idx, int64_t dim_size, const OptTensor& out_) {
   check_matrix(src, "src");
   check_vector(idx, "idx");
+  check_same_device(idx, src, "idx");
+  // Honors torch.use_deterministic_algorithms(True), like PyTorch's own ops.
+  if (src.is_cuda()) at::globalContext().alertNotDeterministic("gnnsparse.scatter_add on CUDA");
   TORCH_CHECK(idx.numel() == src.size(0), "idx and src must have equal length");
   const int64_t M = src.size(0), F = src.size(1);
   Tensor out = prepare_out(out_, dim_size, F, src, /*zero=*/true);
   if (M == 0 || F == 0) return out;
   AT_DISPATCH_FLOATING_TYPES(src.scalar_type(), "gnnsparse::scatter_add", [&] {
     AT_DISPATCH_INDEX_TYPES(idx.scalar_type(), "gnnsparse::scatter_add", [&] {
-      gnnsparse::cpu::scatter_add_rows<scalar_t, index_t>(
-          src.const_data_ptr<scalar_t>(), idx.const_data_ptr<index_t>(),
-          out.mutable_data_ptr<scalar_t>(), M, F);
+      GNNSPARSE_CALL(src.device(), scatter_add_rows, src.const_data_ptr<scalar_t>(),
+                     idx.const_data_ptr<index_t>(), out.mutable_data_ptr<scalar_t>(), M, F)
     });
   });
   return out;
@@ -122,5 +162,5 @@ PYBIND11_MODULE(_C, m) {
   m.def("scatter_add", &scatter_add, py::arg("src"), py::arg("idx"), py::arg("dim_size"),
         py::arg("out") = py::none(), nogil());
   m.def("parallel_threads", &parallel_threads, nogil());
-  m.attr("has_cuda") = false;
+  m.attr("has_cuda") = kHasCuda;
 }
