@@ -3,9 +3,8 @@
 CSR sparse kernels (SpMM, gather, scatter-add) for PyTorch tensors, written as a C++ extension
 with custom gradient rules, plus a LightGCN recommender built on them.
 
-**Status: in development.** The CPU kernels, gradients and LightGCN training work. The CUDA
-kernels are written but not yet tested on a GPU. Benchmarks and full Gowalla results are not
-in place yet.
+**Status: in development.** The CPU and CUDA kernels, gradients and LightGCN training work.
+Benchmarks and full Gowalla results are not in place yet.
 
 ## Install from source
 
