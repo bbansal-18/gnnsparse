@@ -6,5 +6,5 @@ from . import ops
 from .csr import CSRMatrix
 from .functional import gather, scatter_add, spmm
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 __all__ = ["CSRMatrix", "gather", "ops", "scatter_add", "spmm"]

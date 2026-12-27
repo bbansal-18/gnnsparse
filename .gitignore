@@ -11,6 +11,5 @@ __pycache__/
 # Datasets only: anchored so src/gnnsparse/data/ (the loader package) stays tracked.
 /data/
 /bench/results/raw/
-/bench/figures/
 .DS_Store
 /runs/

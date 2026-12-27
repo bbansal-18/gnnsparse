@@ -1,5 +1,8 @@
 """Build-level checks and the public functional API."""
 
+from importlib.metadata import version
+from pathlib import Path
+
 import pytest
 import torch
 
@@ -47,3 +50,17 @@ def test_direct_kernel_calls_check_shapes_and_dtypes():
     for args in bad_calls:
         with pytest.raises(RuntimeError):
             _C.spmm(*args)
+
+
+def test_readme_quickstart_runs():
+    readme = Path(__file__).resolve().parent.parent / "README.md"
+    code = readme.read_text().split("```python\n")[1].split("```")[0]
+    scope = {}
+    exec(code, scope)
+    A, X, Y = scope["A"], scope["X"], scope["Y"]
+    torch.testing.assert_close(Y, A.to_dense() @ X)
+    torch.testing.assert_close(X.grad, A.to_dense().T @ torch.ones(2, 8))
+
+
+def test_version_matches_the_installed_metadata():
+    assert gnnsparse.__version__ == version("gnnsparse")

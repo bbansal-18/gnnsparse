@@ -1,0 +1,13 @@
+gnnsparse
+Copyright (c) 2026 Bhavya Bansal. Released under the MIT License (see LICENSE).
+
+The sparse kernels, CSR container and their tests began as Bhavya Bansal's own work for a
+project in Carnegie Mellon University's course 10-414/714, Deep Learning Systems. This
+repository contains no code from the course's materials, and it is not affiliated with or
+endorsed by the course or the university.
+
+No datasets are included. scripts/download_data.py fetches them from their publishers, whose
+own terms apply:
+  * Gowalla check-ins: Cho, Myers and Leskovec, KDD 2011 (SNAP); the train/test split is the
+    one published with the LightGCN authors' code.
+  * MovieLens: Harper and Konstan, ACM TiiS 2015 (GroupLens). Redistribution is not allowed.

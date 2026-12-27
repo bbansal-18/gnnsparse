@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.10", "3.12"]
+        torch: ["torch"]
+        include:
+          - { os: ubuntu-latest, python: "3.10", torch: "torch==2.4.0" }  # oldest supported
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install PyTorch (CPU build on Linux)
+        run: pip install "${{ matrix.torch }}" ${{ runner.os == 'Linux' && '--index-url https://download.pytorch.org/whl/cpu' || '' }}
+      - run: pip install "setuptools>=77,<82" wheel
+      - run: pip install --no-build-isolation -e ".[test]"
+      - run: pytest -q
+
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check . && ruff format --check .
+      - run: ./scripts/check_release.sh
+      - name: README numbers match the committed CSV files
+        run: python bench/make_figures.py --check
