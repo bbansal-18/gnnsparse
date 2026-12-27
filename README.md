@@ -3,8 +3,7 @@
 [![ci](https://github.com/bbansal-18/gnnsparse/actions/workflows/ci.yml/badge.svg)](https://github.com/bbansal-18/gnnsparse/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Status: not released yet.** GPU benchmarks and full Gowalla training results
-are still to come.
+**Status: not released yet.** Full Gowalla training results are still to come.
 
 Three sparse operations for graph neural networks in PyTorch, with C++ and CUDA kernels and
 custom gradient rules, plus a LightGCN recommender built on them.
@@ -67,7 +66,18 @@ Add `--device cuda` to train on a GPU, and `--resume` to continue an interrupted
 | Scatter-add | 2.82 | 2.58 | index_put_ | 0.9x |
 | LightGCN training step | 35.8 | 129 | CSR, custom backward | 3.6x |
 
+**GPU** (Tesla T4, PyTorch 2.14.1+cu130; [all measurements](bench/results/cuda.csv)):
+
+| Gowalla, ms per call | gnnsparse | PyTorch | Fastest PyTorch variant | Ratio |
+|---|---|---|---|---|
+| SpMM | 1.40 | 1.15 | CSR, int32 indices | 0.8x |
+| Gather | 0.41 | 0.27 | X[idx] | 0.7x |
+| Scatter-add | 0.50 | 0.39 | prebuilt CSR matrix | 0.8x |
+| LightGCN training step | 15.5 | 11.8 | CSR, custom backward | 0.8x |
+
 ![Benchmark charts, cpu](bench/figures/cpu.png)
+
+![Benchmark charts, cuda](bench/figures/cuda.png)
 
 Memory for the same Gowalla matrix (70,839 nodes, 1,620,256 stored values, float32), computed from its size: 20.1 GB dense, 20.0 MB as CSR with int64 indices, 13.2 MB with int32 indices.
 
@@ -78,10 +88,14 @@ above 1 means gnnsparse is faster. Some context for reading them:
 - **PyTorch gets its best shot.** [bench/run.py](bench/run.py) times several PyTorch versions
   of each op, and the table uses the fastest. For training, that is one with a hand-written
   backward pass: `torch.sparse.mm` builds the transposed matrix again on every backward call,
-  and avoiding that makes PyTorch several times faster.
+  and avoiding that makes PyTorch more than twice as fast on Gowalla.
+- **On the GPU, PyTorch is faster.** Its sparse product uses NVIDIA's cuSPARSE, which beats our
+  CUDA kernel here. Training with gnnsparse still beats PyTorch's built-in sparse gradients on
+  the two larger graphs, but not the hand-written backward pass.
 - **These ratios belong to this hardware.** On x86 CPUs, PyTorch can use Intel MKL for sparse
   products, so expect different ones there.
-- gnnsparse is timed with its index range check on, which is the default.
+- gnnsparse is timed with its index range check on, which is the default. On a GPU the
+  check waits for the device, which costs about 0.1 ms per call; `check=False` skips it.
 
 To reproduce: download the three datasets, then run `bench/run.py` and
 `bench/make_figures.py` (needs `pip install -e ".[bench]" --no-build-isolation`).
@@ -118,7 +132,8 @@ pytest
 The tests compare every op with SciPy, PyTorch and plain Python loops, check gradients
 against finite differences, and compare LightGCN training step by step with a version that
 uses only PyTorch's own ops. CI runs them on Linux and macOS. The GPU tests are run by hand
-on Colab and are skipped where there is no GPU.
+on Colab and are skipped where there is no GPU. The SpMM, gather and scatter-add tests also
+pass there under NVIDIA's `compute-sanitizer` memory checker with no errors.
 
 ## Roadmap
 
