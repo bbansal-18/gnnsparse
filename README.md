@@ -59,21 +59,25 @@ Add `--device cuda` to train on a GPU, and `--resume` to continue an interrupted
 
 **CPU** (Apple M2 Pro, 8 threads, PyTorch 2.9.1; [all measurements](bench/results/cpu.csv)):
 
-| Gowalla, ms per call | gnnsparse | PyTorch | Fastest PyTorch variant | Ratio |
+| Gowalla, ms per call | gnnsparse | PyTorch | Fastest PyTorch variant tried | Ratio |
 |---|---|---|---|---|
-| SpMM | 2.83 | 16.6 | CSR, int32 indices | 5.9x |
-| Gather | 1.08 | 0.94 | index_select | 0.9x |
-| Scatter-add | 2.82 | 2.58 | index_put_ | 0.9x |
-| LightGCN training step | 35.8 | 129 | CSR, custom backward | 3.6x |
+| SpMM | 2.93 | 4.45 | CSR, reduce='sum' | 1.5x |
+| Gather | 1.05 | 0.95 | index_select | 0.9x |
+| Scatter-add | 2.83 | 2.67 | index_put_ | 0.9x |
+| LightGCN training step | 35.8 | 51.9 | CSR, reduce='sum', custom backward | 1.5x |
+
+Training with PyTorch's built-in gradients only: 220 ms at best (COO), 6.2x our time.
 
 **GPU** (Tesla T4, PyTorch 2.14.1+cu130; [all measurements](bench/results/cuda.csv)):
 
-| Gowalla, ms per call | gnnsparse | PyTorch | Fastest PyTorch variant | Ratio |
+| Gowalla, ms per call | gnnsparse | PyTorch | Fastest PyTorch variant tried | Ratio |
 |---|---|---|---|---|
 | SpMM | 1.40 | 1.15 | CSR, int32 indices | 0.8x |
 | Gather | 0.41 | 0.27 | X[idx] | 0.7x |
 | Scatter-add | 0.50 | 0.39 | prebuilt CSR matrix | 0.8x |
 | LightGCN training step | 15.5 | 11.8 | CSR, custom backward | 0.8x |
+
+Training with PyTorch's built-in gradients only: 27.5 ms at best (CSR), 1.8x our time.
 
 ![Benchmark charts, cpu](bench/figures/cpu.png)
 
@@ -86,9 +90,12 @@ Each number is the median time of one call. The ratio is PyTorch's time divided 
 above 1 means gnnsparse is faster. Some context for reading them:
 
 - **PyTorch gets its best shot.** [bench/run.py](bench/run.py) times several PyTorch versions
-  of each op, and the table uses the fastest. For training, that is one with a hand-written
-  backward pass: `torch.sparse.mm` builds the transposed matrix again on every backward call,
-  and avoiding that makes PyTorch more than twice as fast on Gowalla.
+  of each op, and the table uses the fastest. The obvious call, `torch.sparse.mm(S, X)`, is
+  far from the fastest on this CPU; `torch.sparse.mm(S, X, "sum")` runs a different kernel and
+  comes much closer to ours.
+- **Most of the training gain is the backward pass.** PyTorch's built-in sparse gradients redo
+  work, such as building the transposed matrix, on every call. With a hand-written backward
+  that reuses the symmetric matrix, PyTorch gets most of that time back.
 - **On the GPU, PyTorch is faster.** Its sparse product uses NVIDIA's cuSPARSE, which beats our
   CUDA kernel here. Training with gnnsparse still beats PyTorch's built-in sparse gradients on
   the two larger graphs, but not the hand-written backward pass.

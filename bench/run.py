@@ -53,6 +53,24 @@ def torch_csr(A, index_dtype=I64):
     return torch.sparse_csr_tensor(crow, col, A.values, A.shape)
 
 
+def mm_reduce(S, X):
+    """A separate PyTorch kernel for CSR times dense. CPU only."""
+    return torch.sparse.mm(S, X, "sum")
+
+
+def mm_bag(S, X):
+    """The same product as a weighted sum of embedding rows."""
+    offsets, weights = S.crow_indices(), S.values()
+    return F.embedding_bag(
+        S.col_indices(),
+        X,
+        offsets,
+        mode="sum",
+        per_sample_weights=weights,
+        include_last_offset=True,
+    )
+
+
 def kernel_variants(A, A32, X, idx, src):
     """(op, library, variant) -> function returning the result."""
     n, dev = A.n_rows, X.device
@@ -71,6 +89,7 @@ def kernel_variants(A, A32, X, idx, src):
         ("spmm", "torch", "CSR, int64 indices"): lambda: torch.sparse.mm(csr, X),
         ("spmm", "torch", "CSR, int32 indices"): lambda: torch.sparse.mm(csr32, X),
         ("spmm", "torch", "COO"): lambda: torch.sparse.mm(coo, X),
+        ("spmm", "torch", "embedding_bag"): lambda: mm_bag(csr, X),
         ("gather", "gnnsparse", "index check on"): lambda: ops.gather(X, idx),
         ("gather", "gnnsparse", "index check off"): lambda: ops.gather(X, idx, check=False),
         ("gather", "torch", "index_select"): lambda: torch.index_select(X, 0, idx),
@@ -87,22 +106,28 @@ def kernel_variants(A, A32, X, idx, src):
     }
     if dev.type == "cpu":
         S, Xn = A.to_scipy(), X.numpy()
+        out["spmm", "torch", "CSR, reduce='sum'"] = lambda: mm_reduce(csr, X)
         out["spmm", "scipy", "csr_matrix, 1 thread"] = lambda: S @ Xn
     return out
 
 
 class SymmetricMM(torch.autograd.Function):
-    """torch.sparse.mm for a symmetric matrix. PyTorch's own backward builds the transpose
-    again on every call; this is the same workaround a careful PyTorch user would write."""
+    """Any of the products above for a symmetric matrix, with a hand-written backward.
+    PyTorch's own backward passes redo work on every call, such as building the transpose;
+    this is the workaround a careful PyTorch user would write."""
 
     @staticmethod
-    def forward(ctx, S, X):
-        ctx.S = S
-        return torch.sparse.mm(S, X)
+    def forward(ctx, mm, S, X):
+        ctx.mm, ctx.S = mm, S
+        return mm(S, X)
 
     @staticmethod
     def backward(ctx, grad):
-        return None, torch.sparse.mm(ctx.S, grad)
+        return None, None, ctx.mm(ctx.S, grad)
+
+
+def symmetric(mm):
+    return lambda S, X: SymmetricMM.apply(mm, S, X)
 
 
 def torch_loss(W, S, mm, n_users, users, pos, neg, weight_decay=1e-4):
@@ -135,11 +160,18 @@ def step_variants(A, data, batch):
     model = LightGCN(A, data.n_users, data.n_items, WIDTH, LAYERS)
     out = {("train_step", "gnnsparse", "LightGCN"): (lambda: model.loss(*batch), [model.weight])}
     csr = torch_csr(A)
-    for name, S, mm in (
+    variants = [
         ("CSR", csr, torch.sparse.mm),
         ("COO", csr.to_sparse_coo().coalesce(), torch.sparse.mm),
-        ("CSR, custom backward", csr, SymmetricMM.apply),
-    ):
+        ("CSR, custom backward", csr, symmetric(torch.sparse.mm)),
+        ("embedding_bag, custom backward", csr, symmetric(mm_bag)),
+    ]
+    if A.device.type == "cpu":
+        variants += [
+            ("CSR, reduce='sum'", csr, mm_reduce),
+            ("CSR, reduce='sum', custom backward", csr, symmetric(mm_reduce)),
+        ]
+    for name, S, mm in variants:
         W = model.weight.detach().clone().requires_grad_()
 
         def loss(W=W, S=S, mm=mm):

@@ -26,7 +26,7 @@ GRAPHS = {"ml-100k": "MovieLens-100K", "ml-1m": "MovieLens-1M", "gowalla": "Gowa
 COLORS = {"gnnsparse": "#257de0", "torch": "#f47230", "scipy": "#00b894"}
 LABELS = {
     "gnnsparse": "gnnsparse",
-    "torch": "PyTorch (fastest variant)",
+    "torch": "PyTorch (fastest tried)",
     "scipy": "SciPy (1 thread)",
 }
 TEXT = "#333333"
@@ -66,13 +66,23 @@ def table(device, rows):
         f"**{'CPU' if device == 'cpu' else 'GPU'}** ({hardware(rows)}; "
         f"[all measurements](bench/results/{device}.csv)):",
         "",
-        "| Gowalla, ms per call | gnnsparse | PyTorch | Fastest PyTorch variant | Ratio |",
+        "| Gowalla, ms per call | gnnsparse | PyTorch | Fastest PyTorch variant tried | Ratio |",
         "|---|---|---|---|---|",
     ]
     for op, title in OPS.items():
         a, b = (pick(rows, "gowalla", op, lib) for lib in ("gnnsparse", "torch"))
         ratio = f"{b['ms'] / a['ms']:.1f}x"
         lines.append(f"| {title} | {ms(a['ms'])} | {ms(b['ms'])} | {b['variant']} | {ratio} |")
+    # The fastest training variant has a hand-written backward; also report the best without.
+    ours = pick(rows, "gowalla", "train_step", "gnnsparse")
+    plain = pick(
+        [r for r in rows if "custom" not in r["variant"]], "gowalla", "train_step", "torch"
+    )
+    lines += [
+        "",
+        f"Training with PyTorch's built-in gradients only: {ms(plain['ms'])} ms at best "
+        f"({plain['variant']}), {plain['ms'] / ours['ms']:.1f}x our time.",
+    ]
     return lines
 
 
