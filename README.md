@@ -44,6 +44,7 @@ python examples/lightgcn_gowalla.py --dataset ml-100k --epochs 60
 
 This logs the loss, Recall@20 and NDCG@20 to `runs/`. The defaults are the paper's Gowalla
 settings; for Gowalla itself, download `gowalla` and leave out `--dataset` and `--epochs`.
+Add `--device cuda` to train on a GPU, and `--resume` to continue an interrupted run.
 
 ## Test
 

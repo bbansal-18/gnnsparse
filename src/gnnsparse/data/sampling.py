@@ -43,6 +43,13 @@ class BPRSampler:
             redo = redo[t.contains(users[redo], neg[redo])]
         return users, pos, neg
 
+    def state_dict(self) -> dict:
+        """The random stream's position, for resuming a run exactly."""
+        return self._rng.bit_generator.state
+
+    def load_state_dict(self, state: dict) -> None:
+        self._rng.bit_generator.state = state
+
     def __len__(self) -> int:
         return -(-len(self.train) // self.batch_size)
 
