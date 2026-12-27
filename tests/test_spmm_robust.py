@@ -142,7 +142,9 @@ def structured_cases():
     A[::2] = 0
     cases["interleaved_empty_rows"] = A
     cases["block_diagonal"] = (
-        sp.block_diag([dense((8, 8), 0.5) for _ in range(3)]).toarray().astype(np.float32)
+        sp.block_diag([sp.csr_matrix(dense((8, 8), 0.5)) for _ in range(3)])
+        .toarray()
+        .astype(np.float32)
     )
     cases["banded"] = np.triu(np.tril(dense(p=1.0), 2), -2)
     cases["upper_triangular"] = np.triu(dense(p=0.6))

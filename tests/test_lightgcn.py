@@ -75,7 +75,7 @@ def test_loss_gradient(data):
     batch = [b[:20] for b in next(iter(BPRSampler(data.train)))]
 
     def f(w):
-        return torch.func.functional_call(_LossOnly(m, batch), {"m.weight": w})
+        return torch.func.functional_call(_LossOnly(m, batch), {"m.weight": w}, ())
 
     assert torch.autograd.gradcheck(f, (m.weight.detach().requires_grad_(),))
 
