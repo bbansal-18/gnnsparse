@@ -1,181 +1,181 @@
 machine,device,threads,default_threads,graph,nodes,nnz,op,library,variant,median_ms,p25_ms,p75_ms,calls,rel_error,torch,scipy,gnnsparse
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,gnnsparse,int64 indices,1.3234,1.3166,1.3321,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,gnnsparse,int32 indices,1.3249,1.3187,1.3378,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,torch,"CSR, int64 indices",2.9241,2.9029,2.9434,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,torch,"CSR, int32 indices",2.9220,2.8940,2.9670,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,torch,COO,3.0238,2.9964,3.0570,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,gather,gnnsparse,index check on,2.2685,2.2238,2.3820,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,gather,gnnsparse,index check off,2.1653,2.1472,2.3217,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,gather,torch,index_select,2.3851,2.3125,2.4623,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,gather,torch,X[idx],5.4097,5.2744,5.5693,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,gnnsparse,index check on,1.0167,1.0017,1.0325,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,gnnsparse,index check off,0.9580,0.9562,0.9660,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,torch,index_add_,9.1936,9.1826,9.2702,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,torch,scatter_add_,9.2282,9.1615,9.2647,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,torch,index_put_,4.0874,4.0678,4.1552,25,4.2e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,torch,prebuilt CSR matrix,3.5261,3.1373,4.4263,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,scipy,"csr_matrix, 1 thread",1.3470,1.3365,1.3578,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,train_step,gnnsparse,LightGCN,10.3401,10.2054,10.4481,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,train_step,torch,CSR,51.0611,50.7911,51.3995,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,train_step,torch,COO,22.6708,22.5303,22.8067,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,train_step,torch,"CSR, custom backward",20.3563,20.2682,20.4940,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,gnnsparse,int64 indices,0.2717,0.2199,0.3130,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,gnnsparse,int32 indices,0.2097,0.2026,0.2167,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,torch,"CSR, int64 indices",3.0129,2.9860,3.0409,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,torch,"CSR, int32 indices",2.9802,2.9650,3.0088,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,torch,COO,3.1106,3.0729,3.1820,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,gather,gnnsparse,index check on,1.1305,1.1133,1.1618,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,gather,gnnsparse,index check off,1.0648,1.0581,1.0795,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,gather,torch,index_select,1.0794,1.0600,1.0933,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,gather,torch,X[idx],1.3353,1.3123,1.3499,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,gnnsparse,index check on,1.1757,1.1400,1.2294,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,gnnsparse,index check off,1.0832,1.0370,1.1409,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,torch,index_add_,4.1049,4.0625,4.2550,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,torch,scatter_add_,4.0989,4.0532,4.1414,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,torch,index_put_,2.3860,2.3612,2.4087,25,4.2e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,torch,prebuilt CSR matrix,4.2672,3.5144,5.5817,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,scipy,"csr_matrix, 1 thread",1.3395,1.3328,1.3562,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,train_step,gnnsparse,LightGCN,5.2608,5.1763,5.4419,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,train_step,torch,CSR,52.3054,52.1562,52.7183,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,train_step,torch,COO,25.0585,24.9987,25.2383,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,train_step,torch,"CSR, custom backward",22.6993,22.6088,22.9266,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,gnnsparse,int64 indices,0.2215,0.2133,0.2400,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,gnnsparse,int32 indices,0.2112,0.2082,0.2938,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,torch,"CSR, int64 indices",3.1286,3.0529,3.1668,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,torch,"CSR, int32 indices",3.0845,3.0539,3.1016,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,torch,COO,3.1551,3.1158,3.1925,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,gather,gnnsparse,index check on,1.1458,1.1148,1.2102,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,gather,gnnsparse,index check off,1.0705,1.0348,1.1416,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,gather,torch,index_select,1.0712,1.0486,1.1086,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,gather,torch,X[idx],1.3184,1.2360,1.4299,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,gnnsparse,index check on,1.1224,1.0997,1.1475,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,gnnsparse,index check off,1.0645,1.0500,1.1100,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,torch,index_add_,4.1380,4.0040,4.3918,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,torch,scatter_add_,4.3087,4.0333,4.5371,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,torch,index_put_,2.8073,2.7626,2.8342,25,4.2e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,torch,prebuilt CSR matrix,4.2116,3.3593,5.3125,25,5.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,scipy,"csr_matrix, 1 thread",1.3527,1.3362,1.3807,25,3.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,train_step,gnnsparse,LightGCN,5.9520,5.9159,6.0458,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,train_step,torch,CSR,53.7239,53.4734,53.9375,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,train_step,torch,COO,26.1207,25.9984,26.2475,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,train_step,torch,"CSR, custom backward",23.8561,23.7492,23.9754,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,gnnsparse,int64 indices,15.2085,15.0682,15.2780,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,gnnsparse,int32 indices,15.1560,15.0741,15.2305,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,torch,"CSR, int64 indices",29.8055,29.7060,29.9482,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,torch,"CSR, int32 indices",29.9149,29.7853,30.0424,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,torch,COO,31.6440,31.4697,31.8142,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,gather,gnnsparse,index check on,2.4558,2.3420,2.5581,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,gather,gnnsparse,index check off,2.2776,2.2592,2.3240,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,gather,torch,index_select,2.6407,2.5779,2.6848,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,gather,torch,X[idx],5.3819,5.3186,5.5028,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,gnnsparse,index check on,1.1280,1.1040,1.2284,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,gnnsparse,index check off,1.0797,1.0665,1.1905,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,torch,index_add_,9.4856,9.3739,9.5734,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,torch,scatter_add_,9.5313,9.4009,9.6436,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,torch,index_put_,4.3152,4.2365,4.3665,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,torch,prebuilt CSR matrix,4.3400,4.0660,5.8386,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,scipy,"csr_matrix, 1 thread",15.2537,15.2002,15.3625,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,train_step,gnnsparse,LightGCN,97.2366,96.4649,97.8796,20,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,train_step,torch,CSR,543.4135,542.5047,544.7783,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,train_step,torch,COO,214.3549,213.8188,215.0774,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,train_step,torch,"CSR, custom backward",185.0995,184.4601,185.4828,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,gnnsparse,int64 indices,1.9716,1.9593,2.0349,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,gnnsparse,int32 indices,1.9521,1.9425,2.0075,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,torch,"CSR, int64 indices",29.8877,29.8023,30.1234,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,torch,"CSR, int32 indices",29.9217,29.7942,30.1638,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,torch,COO,31.6463,31.5278,31.8557,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,gather,gnnsparse,index check on,0.9213,0.8967,0.9504,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,gather,gnnsparse,index check off,0.8086,0.7968,0.8335,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,gather,torch,index_select,0.8170,0.8067,0.8405,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,gather,torch,X[idx],1.1089,1.0965,1.1235,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,gnnsparse,index check on,1.2617,1.2382,1.4054,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,gnnsparse,index check off,1.1570,1.1427,1.2500,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,torch,index_add_,4.0588,3.8870,4.2257,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,torch,scatter_add_,4.0781,3.9320,4.3187,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,torch,index_put_,2.2880,2.2724,2.3543,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,torch,prebuilt CSR matrix,4.0905,3.8683,5.3068,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,scipy,"csr_matrix, 1 thread",15.2253,15.1802,15.3422,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,train_step,gnnsparse,LightGCN,16.6817,16.5756,16.8148,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,train_step,torch,CSR,508.6514,507.7466,509.2897,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,train_step,torch,COO,206.4338,206.0672,207.5108,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,train_step,torch,"CSR, custom backward",186.0714,185.2755,186.3385,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,gnnsparse,int64 indices,1.6347,1.6057,1.6910,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,gnnsparse,int32 indices,1.6272,1.5976,1.6578,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,torch,"CSR, int64 indices",30.0481,29.8844,30.1937,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,torch,"CSR, int32 indices",30.1223,29.9305,30.2527,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,torch,COO,31.6533,31.5797,31.8604,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,gather,gnnsparse,index check on,1.0425,0.9996,1.0765,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,gather,gnnsparse,index check off,0.9357,0.9106,0.9568,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,gather,torch,index_select,0.9134,0.8910,0.9453,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,gather,torch,X[idx],1.2194,1.1093,1.3175,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,gnnsparse,index check on,1.3631,1.2822,1.5234,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,gnnsparse,index check off,1.2362,1.1987,1.4628,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,torch,index_add_,4.2546,4.0684,4.7166,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,torch,scatter_add_,4.1673,4.0445,4.5280,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,torch,index_put_,2.7061,2.6445,2.7670,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,torch,prebuilt CSR matrix,5.1059,4.0465,6.2539,25,4.5e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,scipy,"csr_matrix, 1 thread",15.2540,15.1410,15.3584,25,6.4e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,train_step,gnnsparse,LightGCN,16.0117,15.7894,16.2543,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,train_step,torch,CSR,510.7500,510.6106,511.0425,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,train_step,torch,COO,208.1192,207.5639,208.5030,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,train_step,torch,"CSR, custom backward",187.7556,187.3260,187.9494,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,gnnsparse,int64 indices,18.9364,18.6651,19.5016,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,gnnsparse,int32 indices,18.7330,18.5573,19.2078,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,torch,"CSR, int64 indices",37.0453,36.7709,37.8520,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,torch,"CSR, int32 indices",37.1407,36.8296,37.2563,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,torch,COO,38.2498,37.9312,38.4769,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,gather,gnnsparse,index check on,3.6554,3.5490,3.8175,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,gather,gnnsparse,index check off,4.4034,4.2548,4.5921,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,gather,torch,index_select,4.9307,4.7046,5.1442,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,gather,torch,X[idx],6.9209,6.3974,7.3631,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,gnnsparse,index check on,3.5580,3.3687,4.3571,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,gnnsparse,index check off,3.2130,3.1222,3.3397,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,torch,index_add_,11.5060,11.3727,11.8055,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,torch,scatter_add_,11.3262,11.1412,11.6799,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,torch,index_put_,6.0837,5.9553,6.2481,25,2.9e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,torch,prebuilt CSR matrix,11.0138,10.7638,12.2458,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,scipy,"csr_matrix, 1 thread",18.8514,18.4842,19.4832,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,train_step,gnnsparse,LightGCN,165.3583,163.3004,166.2574,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,train_step,torch,CSR,673.5444,669.6698,678.3710,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,train_step,torch,COO,297.1101,295.0169,300.0309,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,train_step,torch,"CSR, custom backward",267.4753,266.3022,268.4941,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,gnnsparse,int64 indices,3.2157,3.1363,3.2945,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,gnnsparse,int32 indices,3.0613,3.0463,3.0886,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,torch,"CSR, int64 indices",20.3308,19.8043,20.6734,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,torch,"CSR, int32 indices",20.1478,19.9450,20.3688,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,torch,COO,37.9697,37.5169,38.9110,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,gather,gnnsparse,index check on,1.0825,1.0487,1.1163,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,gather,gnnsparse,index check off,0.9300,0.9214,0.9543,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,gather,torch,index_select,0.9783,0.9490,1.0257,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,gather,torch,X[idx],1.3115,1.2816,1.4285,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,gnnsparse,index check on,3.1847,3.0990,3.3564,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,gnnsparse,index check off,3.0304,2.9940,3.0774,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,torch,index_add_,5.1307,5.0060,5.1901,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,torch,scatter_add_,5.1071,5.0041,5.1916,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,torch,index_put_,3.0000,2.9730,3.0280,25,2.9e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,torch,prebuilt CSR matrix,4.2855,4.0684,4.4526,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,scipy,"csr_matrix, 1 thread",18.0574,17.9308,18.3678,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,train_step,gnnsparse,LightGCN,37.8410,37.6082,38.0015,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,train_step,torch,CSR,515.3629,512.2816,517.7092,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,train_step,torch,COO,266.4980,265.7703,268.0319,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,train_step,torch,"CSR, custom backward",148.4804,147.8916,149.8552,15,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,gnnsparse,int64 indices,2.9958,2.9497,3.0706,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,gnnsparse,int32 indices,2.9054,2.8766,2.9867,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,torch,"CSR, int64 indices",20.5428,20.3674,20.8632,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,torch,"CSR, int32 indices",20.3806,20.1944,20.6018,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,torch,COO,37.5577,37.2832,38.5235,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,gather,gnnsparse,index check on,1.2025,1.1576,1.2813,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,gather,gnnsparse,index check off,1.0778,1.0426,1.1633,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,gather,torch,index_select,1.1241,1.0606,1.1695,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,gather,torch,X[idx],1.6131,1.4650,1.7208,25,0.0e+00,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,gnnsparse,index check on,3.6720,3.5784,3.8046,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,gnnsparse,index check off,3.5179,3.4476,3.6731,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,torch,index_add_,5.8343,5.5447,6.0038,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,torch,scatter_add_,5.9546,5.6112,6.1385,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,torch,index_put_,3.1485,3.1295,3.2544,25,2.9e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,torch,prebuilt CSR matrix,3.9555,3.7363,4.3193,25,2.6e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,scipy,"csr_matrix, 1 thread",18.2893,17.8528,18.7723,25,3.8e-07,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,train_step,gnnsparse,LightGCN,37.4055,37.2114,37.6407,25,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,train_step,torch,CSR,519.6656,518.3807,521.9894,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,train_step,torch,COO,267.6099,267.0560,268.8834,10,,2.9.1,1.14.1,0.1.0
-Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,train_step,torch,"CSR, custom backward",152.7903,150.7375,154.3888,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,gnnsparse,int64 indices,1.0535,1.0507,1.0576,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,gnnsparse,int32 indices,1.0558,1.0450,1.0643,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,torch,"CSR, int64 indices",2.3201,2.2909,2.3371,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,torch,"CSR, int32 indices",2.3150,2.2988,2.3267,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,torch,COO,2.4186,2.3937,2.4501,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,gather,gnnsparse,index check on,1.9547,1.8765,1.9895,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,gather,gnnsparse,index check off,1.8956,1.8448,1.9534,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,gather,torch,index_select,1.8518,1.8210,1.8920,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,gather,torch,X[idx],4.2436,4.1745,4.3600,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,gnnsparse,index check on,0.7844,0.7770,0.7978,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,gnnsparse,index check off,0.7652,0.7515,0.7858,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,torch,index_add_,7.3257,7.2883,7.3810,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,torch,scatter_add_,7.3268,7.2899,7.3690,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,torch,index_put_,3.2100,3.1879,3.2416,25,4.7e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,scatter_add,torch,prebuilt CSR matrix,2.9329,2.6795,3.9024,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,spmm,scipy,"csr_matrix, 1 thread",1.0725,1.0596,1.0878,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,train_step,gnnsparse,LightGCN,8.2732,8.1608,8.3990,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,train_step,torch,CSR,40.3873,40.2612,40.8749,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,train_step,torch,COO,18.1824,18.0158,18.3415,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-100k,2625,160734,train_step,torch,"CSR, custom backward",16.3854,16.2159,16.6767,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,gnnsparse,int64 indices,0.1913,0.1806,0.2203,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,gnnsparse,int32 indices,0.1775,0.1740,0.1799,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,torch,"CSR, int64 indices",2.3985,2.3845,2.4429,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,torch,"CSR, int32 indices",2.3904,2.3576,2.4262,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,torch,COO,2.4615,2.4345,2.4867,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,gather,gnnsparse,index check on,1.0384,0.9238,1.0936,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,gather,gnnsparse,index check off,0.9960,0.9755,1.0142,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,gather,torch,index_select,0.9909,0.9713,1.0066,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,gather,torch,X[idx],1.1724,1.1118,1.1890,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,gnnsparse,index check on,0.8928,0.8654,0.9355,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,gnnsparse,index check off,0.8530,0.8308,0.8883,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,torch,index_add_,3.7714,3.7045,3.8074,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,torch,scatter_add_,3.7328,3.6793,3.8093,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,torch,index_put_,2.0385,2.0229,2.0643,25,4.7e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,scatter_add,torch,prebuilt CSR matrix,3.6360,3.0418,4.1779,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,spmm,scipy,"csr_matrix, 1 thread",1.0697,1.0614,1.0824,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,train_step,gnnsparse,LightGCN,4.7680,4.6256,4.8625,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,train_step,torch,CSR,41.9463,41.7365,42.2539,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,train_step,torch,COO,20.7575,20.3600,20.9423,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-100k,2625,160734,train_step,torch,"CSR, custom backward",18.6945,18.4543,18.9869,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,gnnsparse,int64 indices,0.1883,0.1812,0.1976,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,gnnsparse,int32 indices,0.1777,0.1727,0.1897,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,torch,"CSR, int64 indices",2.4510,2.4295,2.4800,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,torch,"CSR, int32 indices",2.4323,2.4114,2.4820,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,torch,COO,2.5059,2.4762,2.5347,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,gather,gnnsparse,index check on,0.9861,0.9602,1.0191,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,gather,gnnsparse,index check off,0.8918,0.8736,0.9191,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,gather,torch,index_select,0.9098,0.8887,0.9226,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,gather,torch,X[idx],1.1789,1.1042,1.2106,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,gnnsparse,index check on,0.9329,0.9089,0.9703,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,gnnsparse,index check off,0.8853,0.8660,0.9088,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,torch,index_add_,3.9478,3.7080,4.1373,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,torch,scatter_add_,4.1594,3.8525,4.4397,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,torch,index_put_,2.3997,2.3366,2.4380,25,4.7e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,scatter_add,torch,prebuilt CSR matrix,4.5741,3.3495,5.0095,25,5.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,spmm,scipy,"csr_matrix, 1 thread",1.0663,1.0582,1.0840,25,3.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,train_step,gnnsparse,LightGCN,5.2870,5.2427,5.5595,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,train_step,torch,CSR,42.9818,42.8067,43.3108,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,train_step,torch,COO,21.5770,21.3615,21.6980,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-100k,2625,160734,train_step,torch,"CSR, custom backward",19.5752,19.4068,19.8402,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,gnnsparse,int64 indices,12.1139,12.0322,12.1790,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,gnnsparse,int32 indices,12.0526,11.9793,12.2002,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,torch,"CSR, int64 indices",23.6970,23.5149,23.8893,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,torch,"CSR, int32 indices",23.5555,23.3695,23.7488,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,torch,COO,25.2955,25.0660,25.3800,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,gather,gnnsparse,index check on,2.1770,2.0953,2.4395,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,gather,gnnsparse,index check off,2.1188,2.0366,2.3750,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,gather,torch,index_select,2.1750,2.0433,2.3413,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,gather,torch,X[idx],4.3737,4.3159,4.5123,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,gnnsparse,index check on,1.0032,0.9841,1.0173,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,gnnsparse,index check off,0.9482,0.9335,0.9727,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,torch,index_add_,7.5838,7.4918,7.6258,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,torch,scatter_add_,7.5508,7.4834,7.5992,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,torch,index_put_,3.3287,3.2871,3.4767,25,6.3e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,scatter_add,torch,prebuilt CSR matrix,4.1250,3.4729,4.7572,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,spmm,scipy,"csr_matrix, 1 thread",12.0035,11.9545,12.1258,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,train_step,gnnsparse,LightGCN,78.2396,77.1722,78.7179,20,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,train_step,torch,CSR,427.3113,426.7067,427.5274,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,train_step,torch,COO,174.0655,173.2860,174.5291,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,ml-1m,9746,1605106,train_step,torch,"CSR, custom backward",148.6548,147.7897,149.1836,15,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,gnnsparse,int64 indices,1.6516,1.6388,1.7025,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,gnnsparse,int32 indices,1.6377,1.6297,1.6950,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,torch,"CSR, int64 indices",23.8390,23.7345,24.1430,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,torch,"CSR, int32 indices",23.6569,23.5644,23.7395,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,torch,COO,25.1930,25.0661,25.3679,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,gather,gnnsparse,index check on,0.8401,0.8197,0.8823,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,gather,gnnsparse,index check off,0.7525,0.7481,0.7623,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,gather,torch,index_select,0.7481,0.7417,0.7534,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,gather,torch,X[idx],0.9746,0.9647,1.0049,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,gnnsparse,index check on,1.0827,1.0065,1.1195,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,gnnsparse,index check off,0.9515,0.9340,1.0410,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,torch,index_add_,3.6906,3.5149,3.9961,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,torch,scatter_add_,3.6965,3.5303,3.9055,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,torch,index_put_,1.9400,1.9344,1.9662,25,6.3e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,scatter_add,torch,prebuilt CSR matrix,4.1730,3.3990,5.4325,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,spmm,scipy,"csr_matrix, 1 thread",12.1405,12.0810,12.2670,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,train_step,gnnsparse,LightGCN,14.8178,14.7316,15.1390,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,train_step,torch,CSR,398.4554,395.8384,400.9582,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,train_step,torch,COO,166.5959,166.2545,167.7609,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,ml-1m,9746,1605106,train_step,torch,"CSR, custom backward",149.4366,148.9938,149.8324,14,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,gnnsparse,int64 indices,1.3954,1.3743,1.4223,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,gnnsparse,int32 indices,1.4141,1.3765,1.4435,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,torch,"CSR, int64 indices",23.8686,23.7594,23.9464,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,torch,"CSR, int32 indices",23.8749,23.7532,23.9793,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,torch,COO,25.3841,25.2545,25.5400,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,gather,gnnsparse,index check on,0.9085,0.8862,0.9540,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,gather,gnnsparse,index check off,0.8405,0.8187,0.8558,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,gather,torch,index_select,0.8186,0.8063,0.8415,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,gather,torch,X[idx],0.9990,0.9803,1.0899,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,gnnsparse,index check on,1.1219,1.0232,1.1780,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,gnnsparse,index check off,1.1118,1.0149,1.1350,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,torch,index_add_,3.7309,3.6319,4.0152,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,torch,scatter_add_,3.7242,3.6583,3.9504,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,torch,index_put_,2.3460,2.2805,2.4445,25,6.3e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,scatter_add,torch,prebuilt CSR matrix,4.0782,3.5950,5.4016,25,4.5e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,spmm,scipy,"csr_matrix, 1 thread",12.2047,12.0595,12.3247,25,6.4e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,train_step,gnnsparse,LightGCN,14.8028,14.6526,15.0279,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,train_step,torch,CSR,404.0526,401.6697,404.6364,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,train_step,torch,COO,169.8313,169.0374,170.2072,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,ml-1m,9746,1605106,train_step,torch,"CSR, custom backward",151.7546,151.6530,152.1220,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,gnnsparse,int64 indices,15.5298,15.0600,15.8583,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,gnnsparse,int32 indices,14.8502,14.6682,15.0307,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,torch,"CSR, int64 indices",30.4449,30.1121,30.5796,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,torch,"CSR, int32 indices",29.8781,29.5743,30.2328,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,torch,COO,31.5085,31.3447,31.8805,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,gather,gnnsparse,index check on,3.2385,3.1131,3.4166,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,gather,gnnsparse,index check off,3.2801,3.1461,3.3518,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,gather,torch,index_select,3.3858,3.3241,3.4475,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,gather,torch,X[idx],4.9001,4.8495,5.0293,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,gnnsparse,index check on,2.4854,2.2844,2.9437,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,gnnsparse,index check off,2.2252,2.1600,2.2855,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,torch,index_add_,8.9330,8.8559,9.0367,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,torch,scatter_add_,8.9071,8.8350,9.0829,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,torch,index_put_,4.7842,4.7587,4.9656,25,2.7e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,scatter_add,torch,prebuilt CSR matrix,8.4063,7.9992,8.8187,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,spmm,scipy,"csr_matrix, 1 thread",14.6484,14.4053,15.1187,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,train_step,gnnsparse,LightGCN,133.7157,133.1390,134.7976,15,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,train_step,torch,CSR,528.1330,527.6898,531.5454,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,train_step,torch,COO,245.4335,244.7242,247.2919,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,1,0,gowalla,70839,1620256,train_step,torch,"CSR, custom backward",221.7755,220.8164,222.4823,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,gnnsparse,int64 indices,2.8253,2.7883,2.8962,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,gnnsparse,int32 indices,2.7310,2.7052,2.8461,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,torch,"CSR, int64 indices",16.9485,16.6927,17.3477,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,torch,"CSR, int32 indices",16.5767,16.3886,16.7599,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,torch,COO,29.9424,29.7187,30.3330,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,gather,gnnsparse,index check on,1.0761,1.0426,1.0994,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,gather,gnnsparse,index check off,0.9593,0.9304,0.9818,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,gather,torch,index_select,0.9369,0.9228,0.9560,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,gather,torch,X[idx],1.1001,1.0839,1.1417,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,gnnsparse,index check on,2.8204,2.6523,3.0903,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,gnnsparse,index check off,2.4539,2.4238,2.5191,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,torch,index_add_,4.8785,4.8506,4.9178,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,torch,scatter_add_,4.8490,4.8198,4.9819,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,torch,index_put_,2.5814,2.5582,2.5931,25,2.7e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,scatter_add,torch,prebuilt CSR matrix,3.9207,3.7670,4.0306,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,spmm,scipy,"csr_matrix, 1 thread",14.7854,14.4415,15.1916,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,train_step,gnnsparse,LightGCN,35.8370,35.5484,36.0769,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,train_step,torch,CSR,407.9833,407.2323,409.1391,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,train_step,torch,COO,214.8203,214.3338,215.1334,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,8,1,gowalla,70839,1620256,train_step,torch,"CSR, custom backward",129.2969,128.5280,129.5839,15,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,gnnsparse,int64 indices,2.7503,2.6952,2.8032,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,gnnsparse,int32 indices,2.6283,2.6170,2.6565,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,torch,"CSR, int64 indices",16.9519,16.7477,17.2325,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,torch,"CSR, int32 indices",16.5148,16.3755,16.8262,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,torch,COO,30.8368,30.4213,31.4242,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,gather,gnnsparse,index check on,1.1011,1.0626,1.1366,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,gather,gnnsparse,index check off,1.0040,0.9605,1.0405,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,gather,torch,index_select,1.0039,0.9711,1.0279,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,gather,torch,X[idx],1.3017,1.2782,1.4091,25,0.0e+00,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,gnnsparse,index check on,3.0426,2.9377,3.2140,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,gnnsparse,index check off,2.8487,2.6804,2.9859,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,torch,index_add_,5.4098,5.1375,5.4749,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,torch,scatter_add_,5.1815,5.0349,5.3980,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,torch,index_put_,2.8148,2.7563,2.8612,25,2.7e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,scatter_add,torch,prebuilt CSR matrix,3.6587,3.4980,4.1130,25,2.6e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,spmm,scipy,"csr_matrix, 1 thread",14.9761,14.8368,16.3359,25,3.8e-07,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,train_step,gnnsparse,LightGCN,35.3905,35.1566,35.6004,25,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,train_step,torch,CSR,413.9087,412.5818,414.9619,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,train_step,torch,COO,221.1106,220.8589,222.0031,10,,2.9.1,1.14.1,0.1.0
+Apple M2 Pro,cpu,12,0,gowalla,70839,1620256,train_step,torch,"CSR, custom backward",131.4075,130.9018,132.7010,15,,2.9.1,1.14.1,0.1.0

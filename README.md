@@ -3,8 +3,8 @@
 [![ci](https://github.com/bbansal-18/gnnsparse/actions/workflows/ci.yml/badge.svg)](https://github.com/bbansal-18/gnnsparse/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Status: not released yet.** The benchmark numbers are provisional, and full Gowalla training
-results are still to come.
+**Status: not released yet.** GPU benchmarks and full Gowalla training results
+are still to come.
 
 Three sparse operations for graph neural networks in PyTorch, with C++ and CUDA kernels and
 custom gradient rules, plus a LightGCN recommender built on them.
@@ -62,10 +62,10 @@ Add `--device cuda` to train on a GPU, and `--resume` to continue an interrupted
 
 | Gowalla, ms per call | gnnsparse | PyTorch | Fastest PyTorch variant | Ratio |
 |---|---|---|---|---|
-| SpMM | 3.22 | 20.1 | CSR, int32 indices | 6.3x |
-| Gather | 1.08 | 0.98 | index_select | 0.9x |
-| Scatter-add | 3.18 | 3.00 | index_put_ | 0.9x |
-| LightGCN training step | 37.8 | 148 | CSR, custom backward | 3.9x |
+| SpMM | 2.83 | 16.6 | CSR, int32 indices | 5.9x |
+| Gather | 1.08 | 0.94 | index_select | 0.9x |
+| Scatter-add | 2.82 | 2.58 | index_put_ | 0.9x |
+| LightGCN training step | 35.8 | 129 | CSR, custom backward | 3.6x |
 
 ![Benchmark charts, cpu](bench/figures/cpu.png)
 
