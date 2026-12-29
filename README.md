@@ -53,6 +53,9 @@ This logs the loss, Recall@20 and NDCG@20 to `runs/`. The defaults are the paper
 settings; for Gowalla itself, download `gowalla` and leave out `--dataset` and `--epochs`.
 Add `--device cuda` to train on a GPU, and `--resume` to continue an interrupted run.
 
+<!-- training:start -->
+<!-- training:end -->
+
 ## Benchmarks
 
 <!-- results:start -->

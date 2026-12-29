@@ -40,4 +40,4 @@ jobs:
       - run: ruff check . && ruff format --check .
       - run: ./scripts/check_release.sh
       - name: README numbers match the committed CSV files
-        run: python bench/make_figures.py --check
+        run: python bench/make_figures.py --check && python bench/make_training_results.py --check
