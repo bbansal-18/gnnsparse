@@ -3,8 +3,7 @@
 [![ci](https://github.com/bbansal-18/gnnsparse/actions/workflows/ci.yml/badge.svg)](https://github.com/bbansal-18/gnnsparse/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Status:** early release (0.1.0). Results of the full 1,000-epoch Gowalla training runs are
-still to come.
+**Status:** early release (0.1.0).
 
 Three sparse operations for graph neural networks in PyTorch, with C++ and CUDA kernels and
 custom gradient rules, plus a LightGCN recommender built on them.
@@ -54,8 +53,7 @@ This logs the loss, Recall@20 and NDCG@20 to `runs/`. The defaults are the paper
 settings; for Gowalla itself, download `gowalla` and leave out `--dataset` and `--epochs`.
 Add `--device cuda` to train on a GPU, and `--resume` to continue an interrupted run.
 
-<!-- training:start -->
-<!-- training:end -->
+**TODO:** report full Gowalla results (1,000 epochs, 3 seeds) next to the paper's.
 
 ## Benchmarks
 
