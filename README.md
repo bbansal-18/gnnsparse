@@ -3,7 +3,8 @@
 [![ci](https://github.com/bbansal-18/gnnsparse/actions/workflows/ci.yml/badge.svg)](https://github.com/bbansal-18/gnnsparse/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Status: not released yet.** Full Gowalla training results are still to come.
+**Status:** early release (0.1.0). Results of the full 1,000-epoch Gowalla training runs are
+still to come.
 
 Three sparse operations for graph neural networks in PyTorch, with C++ and CUDA kernels and
 custom gradient rules, plus a LightGCN recommender built on them.
@@ -156,3 +157,9 @@ Gradients for matrix values (SDDMM), graph attention, neighbor sampling, prebuil
 - BPR loss: Rendle et al., [BPR: Bayesian Personalized Ranking from Implicit
   Feedback](https://arxiv.org/abs/1205.2618), UAI 2009.
 - The kernels began as part of a course project; see [NOTICE](NOTICE).
+
+## Use of AI
+
+Claude Code, Anthropic's AI coding tool, was used throughout development, for the code, tests,
+benchmarks and documentation. The results are checked by the tests and benchmarks described
+above, which anyone can rerun.
