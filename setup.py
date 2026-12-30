@@ -35,19 +35,19 @@ if choice == "auto" and torch.cuda.is_available() and CUDA_HOME is None:
 cxx_flags = ["-O3", *openmp_compile]
 common = dict(
     name="gnnsparse._C",
-    depends=["csrc/cpu/kernels.h", "csrc/cuda/kernels.h"],
+    depends=["kernels/cpu/kernels.h", "kernels/cuda/kernels.h"],
     extra_link_args=openmp_link,
 )
 if with_cuda:
     extension = CUDAExtension(
-        sources=["csrc/bindings.cpp", "csrc/cuda/kernels.cu"],
+        sources=["kernels/bindings.cpp", "kernels/cuda/kernels.cu"],
         define_macros=[("GNNSPARSE_WITH_CUDA", None)],
         extra_compile_args={"cxx": cxx_flags, "nvcc": ["-O3"]},
         **common,
     )
 else:
     extension = CppExtension(
-        sources=["csrc/bindings.cpp"], extra_compile_args={"cxx": cxx_flags}, **common
+        sources=["kernels/bindings.cpp"], extra_compile_args={"cxx": cxx_flags}, **common
     )
 
 setup(

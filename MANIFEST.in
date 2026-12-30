@@ -1,2 +1,2 @@
-include csrc/bindings.cpp
-recursive-include csrc *.h *.cu
+include kernels/bindings.cpp
+recursive-include kernels *.h *.cu

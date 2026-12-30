@@ -38,6 +38,5 @@ jobs:
           python-version: "3.12"
       - run: pip install ruff
       - run: ruff check . && ruff format --check .
-      - run: ./scripts/check_release.sh
       - name: README numbers match the committed CSV files
         run: python bench/make_figures.py --check

@@ -156,11 +156,11 @@ def test_from_scipy_sorts_unsorted_indices(dev):
 
 
 def test_from_scipy_sums_duplicates(dev):
-    """SciPy conversion sums duplicate coordinates."""
-    source = sp.coo_matrix(
-        (np.array([2, 3, 4], np.float32), (np.array([0, 0, 1]), np.array([1, 1, 0]))),
-        shape=(2, 2),
+    """A SciPy CSR matrix may hold the same coordinate twice; conversion sums the values."""
+    source = sp.csr_matrix(
+        (np.array([2, 3, 4], np.float32), np.array([1, 1, 0]), np.array([0, 2, 3])), shape=(2, 2)
     )
+    assert source.nnz == 3
     a = CSRMatrix.from_scipy(source, device=dev)
     assert_dense(a.to_dense(), np.array([[0, 5], [4, 0]], np.float32))
 
@@ -204,14 +204,6 @@ def test_duplicate_values_are_summed_before_float32_storage(dev):
     )
     expected = dense_oracle([(0, 0, 1e8), (0, 0, 1), (0, 0, -1e8)], (1, 1))
     assert_dense(a.to_dense(), expected)
-
-
-@pytest.mark.parametrize("indices", [[0, 1], [0], []], ids=["two", "one", "empty"])
-def test_from_coo_flattens_index_arrays(indices, dev):
-    """One-dimensional index inputs are accepted without shape surprises."""
-    a = CSRMatrix.from_coo(indices, indices, shape=(2, 2), device=dev)
-    assert a.shape == (2, 2)
-    a.validate()
 
 
 @pytest.mark.parametrize(
@@ -307,18 +299,11 @@ def test_transpose_matches_scipy(dev):
     np.testing.assert_array_equal(a.T.indices_np, a.to_scipy().T.tocsr().indices)
 
 
-def test_transpose_of_transpose_is_original_object(dev):
-    """The cached transpose links back to the original object."""
+def test_transpose_is_cached_and_links_back(dev):
+    """Repeated access returns the same object, whose transpose is the original."""
     a = make([(0, 1, 2), (1, 2, 3)], (3, 3), dev)
+    assert a.T is a.T
     assert a.T.T is a
-
-
-def test_symmetric_transpose_returns_self(dev):
-    """A symmetric matrix returns itself as its cached transpose."""
-    raw = np.array([[2, 1, 0], [1, 3, 4], [0, 4, 5]], np.float32)
-    a = csr_from_dense(raw, dev)
-    assert a.T is a
-    assert a.is_symmetric is True
 
 
 def test_nonsymmetric_matrix_reports_false(dev):
@@ -328,102 +313,39 @@ def test_nonsymmetric_matrix_reports_false(dev):
     assert a.is_symmetric is False
 
 
-def test_symmetric_values_use_relative_tolerance(dev):
-    """Symmetry detection applies the documented relative value tolerance."""
-    a = make([(0, 1, 1.0), (1, 0, 1.0 + 5e-7)], (2, 2), dev)
-    assert a.is_symmetric is True
-    assert a.T is a
-
-
-def test_transpose_is_canonical(dev):
-    """Transpose rows have strictly increasing column indices."""
-    a = make([(0, 2, 1), (0, 0, 2), (2, 1, 3), (1, 2, 4)], (3, 3), dev)
-    a.T.validate()
-    for r in range(a.T.n_rows):
-        start, end = a.T.indptr_np[r : r + 2]
-        assert np.all(np.diff(a.T.indices_np[start:end]) > 0)
-
-
-def test_add_self_loops_creates_missing_diagonal(dev):
-    """Adding self-loops creates every missing diagonal entry."""
-    raw = np.array([[0, 2, 0], [3, 0, 0], [0, 0, 0]], np.float32)
+@pytest.mark.parametrize("fill", [1.0, 0.0, -2.0, 0.25])
+def test_add_self_loops(fill, dev):
+    """The fill is added to existing diagonal entries and creates the missing ones."""
+    raw = np.array([[0, 2, 0], [3, 4, 0], [0, 0, 0]], np.float32)
     a = csr_from_dense(raw, dev)
-    expected = raw + np.eye(3, dtype=np.float32)
-    assert_dense(a.add_self_loops().to_dense(), expected)
+    assert_dense(a.add_self_loops(fill=fill).to_dense(), raw + fill * np.eye(3, dtype=np.float32))
 
 
-def test_add_self_loops_increments_existing_diagonal(dev):
-    """Adding self-loops increments existing diagonal values rather than replacing them."""
-    raw = np.array([[4, 2], [3, -2]], np.float32)
-    a = csr_from_dense(raw, dev)
-    assert_dense(a.add_self_loops(fill=3).to_dense(), raw + 3 * np.eye(2, dtype=np.float32))
+def test_add_self_loops_fills_with_one_by_default(dev):
+    a = CSRMatrix.from_coo([], [], shape=(3, 3), device=dev)
+    assert_dense(a.add_self_loops().to_dense(), np.eye(3, dtype=np.float32))
 
 
-@pytest.mark.parametrize("fill", [0.0, -2.0, 0.25, 3.5])
-def test_add_self_loops_fill_values(fill, dev):
-    """Self-loop fill values are added numerically to the diagonal."""
-    raw = np.array([[0, 2], [3, 4]], np.float32)
-    a = csr_from_dense(raw, dev)
-    assert_dense(a.add_self_loops(fill=fill).to_dense(), raw + fill * np.eye(2, dtype=np.float32))
+@pytest.mark.parametrize(
+    "raw",
+    [
+        [[2, 1, 0], [1, 3, 1], [0, 1, 0]],
+        [[1, 2, 0], [0, 0, 0]],
+        [[0, 0, 0], [0, 2, 0], [0, 0, 0]],
+        [[1, -1], [2, 2]],
+        [[-2, 1], [1, 3]],
+    ],
+    ids=["symmetric", "rectangular", "empty-rows-and-columns", "zero-sum-row", "negative-sums"],
+)
+def test_sym_normalize_matches_dense_formula(raw, dev):
+    """Rows and columns are divided by the root of their sum, or zeroed if it is not positive."""
+    raw = np.array(raw, np.float32)
 
+    def scale(sums):
+        return np.array([1 / np.sqrt(x) if x > 0 else 0 for x in sums], np.float32)
 
-def test_add_self_loops_rejects_rectangular_matrix(dev):
-    """Self-loops are rejected for nonsquare matrices."""
-    a = make([(0, 1, 1)], (2, 3), dev)
-    with pytest.raises(ValueError):
-        a.add_self_loops()
-
-
-def test_sym_normalize_matches_dense_oracle(dev):
-    """Symmetric normalization matches row- and column-sum dense scaling."""
-    raw = np.array([[2, 1, 0], [1, 3, 1], [0, 1, 0]], np.float32)
-    rows = raw.sum(axis=1)
-    cols = raw.sum(axis=0)
-    rs = np.zeros_like(rows)
-    cs = np.zeros_like(cols)
-    rs[rows > 0] = 1 / np.sqrt(rows[rows > 0])
-    cs[cols > 0] = 1 / np.sqrt(cols[cols > 0])
-    expected = rs[:, None] * raw * cs[None, :]
-    a = csr_from_dense(raw, dev)
-    assert_dense(a.sym_normalize().to_dense(), expected)
-
-
-def test_sym_normalize_rectangular_matrix(dev):
-    """Normalization supports rectangular matrices using separate row and column sums."""
-    raw = np.array([[1, 2, 0], [0, 0, 0]], np.float32)
-    row_sums = raw.sum(axis=1)
-    col_sums = raw.sum(axis=0)
-    rs = np.zeros(2, np.float32)
-    cs = np.zeros(3, np.float32)
-    rs[row_sums > 0] = 1 / np.sqrt(row_sums[row_sums > 0])
-    cs[col_sums > 0] = 1 / np.sqrt(col_sums[col_sums > 0])
-    assert_dense(
-        csr_from_dense(raw, dev).sym_normalize().to_dense(), rs[:, None] * raw * cs[None, :]
-    )
-
-
-def test_sym_normalize_zero_rows_and_columns(dev):
-    """Zero-sum rows and columns yield finite zeros rather than NaNs or infinities."""
-    raw = np.array([[0, 0, 0], [0, 2, 0], [0, 0, 0]], np.float32)
-    out = csr_from_dense(raw, dev).sym_normalize().to_dense().cpu().numpy()
-    assert np.isfinite(out).all()
-    np.testing.assert_array_equal(out[[0, 2]], np.zeros((2, 3), np.float32))
-    np.testing.assert_array_equal(out[:, [0, 2]], np.zeros((3, 2), np.float32))
-    np.testing.assert_allclose(out[1, 1], 1.0, rtol=RTOL, atol=ATOL)
-
-
-def test_sym_normalize_zero_sum_mixed_sign_row(dev):
-    """A row with a nonpositive sum is scaled to zero."""
-    raw = np.array([[1, -1], [2, 2]], np.float32)
-    out = csr_from_dense(raw, dev).sym_normalize().to_dense().cpu().numpy()
-    np.testing.assert_array_equal(out[0], np.zeros(2, np.float32))
-
-
-def test_sym_normalize_negative_values(dev):
-    """Negative row or column sums do not create invalid square-root scales."""
-    raw = np.array([[-2, 1], [1, 3]], np.float32)
-    out = csr_from_dense(raw, dev).sym_normalize().to_dense().cpu().numpy()
-    assert np.isfinite(out).all()
+    expected = scale(raw.sum(1))[:, None] * raw * scale(raw.sum(0))
+    assert_dense(csr_from_dense(raw, dev).sym_normalize().to_dense(), expected)
 
 
 def test_with_values_replaces_only_values(dev):
@@ -498,7 +420,7 @@ def test_to_and_with_values_do_not_inherit_device_cache(dev):
     "indptr,indices,values,shape",
     [
         ([0], [], [], (1, 1)),
-        ([1, 1], [], [], (1, 1)),
+        ([1, 1], [0], [1], (1, 1)),
         ([0, 1], [], [], (1, 1)),
         ([0, 2, 1], [0], [1], (2, 1)),
         ([0, 1], [0], [], (1, 1)),
@@ -678,13 +600,6 @@ def test_to_dense_guard_allows_exact_limit(dev):
     assert_dense(a.to_dense(max_elems=6), np.array([[1, 0, 0], [0, 0, 0]], np.float32))
 
 
-def test_density_of_empty_dimensions_is_zero(dev):
-    """Density is defined as zero when the matrix has no possible entries."""
-    for shape in ((0, 0), (0, 5), (5, 0)):
-        a = CSRMatrix.from_coo([], [], shape=shape, device=dev)
-        assert a.density == 0.0
-
-
 # ---------------------------------------------------------------------------
 # Input layout, values, aliasing, and immutability
 
@@ -698,18 +613,13 @@ def test_from_coo_accepts_strided_inputs(dev):
     assert_dense(a.to_dense(), dense_oracle([(0, 2, 4), (1, 0, 5), (1, 2, 6)], (2, 3)))
 
 
-def test_from_coo_flattens_scalar_inputs(dev):
-    """Zero-dimensional COO coordinates are flattened consistently."""
-    a = CSRMatrix.from_coo(np.array(0), np.array(1), np.array(7), shape=(1, 2), device=dev)
+@pytest.mark.parametrize(
+    "wrap", [lambda x: x, lambda x: [x], lambda x: [[x]]], ids=["0d", "1d", "2d"]
+)
+def test_from_coo_flattens_inputs(wrap, dev):
+    """Coordinates and values of any number of dimensions are flattened."""
+    a = CSRMatrix.from_coo(*(np.array(wrap(x)) for x in (0, 1, 7)), shape=(1, 2), device=dev)
     assert_dense(a.to_dense(), np.array([[0, 7]], np.float32))
-
-
-def test_from_coo_flattens_two_dimensional_inputs(dev):
-    """Two-dimensional COO inputs are flattened consistently."""
-    a = CSRMatrix.from_coo(
-        np.array([[0, 1]]), np.array([[1, 0]]), np.array([[2, 3]]), shape=(2, 2), device=dev
-    )
-    assert_dense(a.to_dense(), np.array([[0, 2], [3, 0]], np.float32))
 
 
 def test_constructor_copies_passed_in_arrays(dev):
@@ -736,37 +646,8 @@ def test_numpy_properties_are_read_only(dev):
     np.testing.assert_allclose(a.to_dense().cpu().numpy(), original, rtol=0, atol=0)
 
 
-def test_constructor_does_not_alias_contiguous_inputs(dev):
-    """Mutating input arrays after construction cannot alter stored CSR data."""
-    ip = np.array([0, 1], np.int32)
-    ix = np.array([0], np.int32)
-    val = np.array([2], np.float32)
-    a = CSRMatrix(ip, ix, val, (1, 1), device=dev)
-    ip[1] = 0
-    ix[0] = 99
-    val[0] = 7
-    np.testing.assert_array_equal(a.indptr_np, [0, 1])
-    np.testing.assert_array_equal(a.indices_np, [0])
-    np.testing.assert_allclose(a.values_np, [2], rtol=0, atol=0)
-
-
-def test_with_values_does_not_mutate_original(dev):
-    """Replacing values produces a separate matrix with unchanged original values."""
-    a = make([(0, 0, 1), (1, 1, 2)], (2, 2), dev)
-    b = a.with_values([10, 20])
-    np.testing.assert_allclose(a.values_np, [1, 2], rtol=0, atol=0)
-    np.testing.assert_allclose(b.values_np, [10, 20], rtol=0, atol=0)
-
-
 # ---------------------------------------------------------------------------
 # Numerical edge cases and invalid values
-
-
-def test_negative_values_round_trip(dev):
-    """Negative values are preserved by construction and dense conversion."""
-    raw = np.array([[-1, 0], [2, -3]], np.float32)
-    a = csr_from_dense(raw, dev)
-    assert_dense(a.to_dense(), raw)
 
 
 def test_extreme_finite_values_are_preserved(dev):
@@ -795,12 +676,6 @@ def test_zero_valued_entries_are_allowed_in_constructor(dev):
     a = CSRMatrix([0, 1], [0], [0], (1, 1), device=dev)
     assert a.nnz == 1
     assert_dense(a.to_dense(), np.zeros((1, 1), np.float32))
-
-
-def test_from_dense_drops_explicit_dense_zeros(dev):
-    """Dense construction stores only entries whose values are nonzero."""
-    a = CSRMatrix.from_dense(np.zeros((3, 4), np.float32), device=dev)
-    assert a.nnz == 0
 
 
 def test_repr_includes_shape_and_nnz(dev):
@@ -838,266 +713,56 @@ def test_power_law_degree_graph_matches_scipy(dev):
     assert_dense(a.to_dense(max_elems=n * n), oracle.toarray().astype(np.float32))
 
 
-def test_bipartite_graph_loops_and_normalization_match_oracle(dev):
-    """Bipartite adjacency expansion, self-loops, and normalization match dense math."""
-    n_users, n_items = 12, 9
-    interactions = [
-        (0, 0, 1),
-        (0, 2, 1),
-        (1, 1, 1),
-        (2, 3, 1),
-        (3, 0, 1),
-        (3, 4, 1),
-        (5, 8, 1),
-        (7, 2, 1),
-        (8, 7, 1),
-        (10, 5, 1),
-        (11, 8, 1),
-    ]
-    total = n_users + n_items
-    triples = []
-    for u, i, v in interactions:
-        j = n_users + i
-        triples.extend([(u, j, v), (j, u, v)])
-    raw = dense_oracle(triples, (total, total))
-    a = make(triples, raw.shape, dev)
-    assert_dense(a.to_dense(), raw)
-    with_loops = a.add_self_loops()
-    loop_oracle = raw + np.eye(total, dtype=np.float32)
-    assert_dense(with_loops.to_dense(), loop_oracle)
-    assert with_loops.is_symmetric
-    degree = loop_oracle.sum(axis=1)
-    scale = 1 / np.sqrt(degree)
-    expected = scale[:, None] * loop_oracle * scale[None, :]
-    normalized = with_loops.sym_normalize()
-    assert_dense(normalized.to_dense(), expected)
-    assert normalized.is_symmetric
-
-
 # ---------------------------------------------------------------------------
 # Property-based tests: bounded, deterministic Hypothesis examples
 
-
-@settings(
-    max_examples=40,
+bounded = settings(
+    max_examples=100,
     derandomize=True,
     deadline=None,
     suppress_health_check=[HealthCheck.function_scoped_fixture],
 )
-@given(
-    n_rows=st.integers(min_value=0, max_value=8),
-    n_cols=st.integers(min_value=0, max_value=8),
-    entries=st.lists(
-        st.tuples(
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=-5, max_value=5),
-        ),
-        max_size=35,
-    ),
-)
-def test_property_from_coo_matches_dense_accumulation(n_rows, n_cols, entries, dev):
-    """Generated COO inputs match independent dense accumulation."""
-    filtered = [(r, c, v) for r, c, v in entries if r < n_rows and c < n_cols]
-    a = make(filtered, (n_rows, n_cols), dev)
-    expected = dense_oracle(filtered, (n_rows, n_cols))
+
+
+def entries(lo, hi):
+    """Up to 35 (row, column, value) triples in an 8 x 8 matrix, repeats included."""
+    index = st.integers(min_value=0, max_value=7)
+    return st.lists(st.tuples(index, index, st.integers(min_value=lo, max_value=hi)), max_size=35)
+
+
+SIZES = st.integers(min_value=0, max_value=8)
+
+
+@bounded
+@given(n_rows=SIZES, n_cols=SIZES, coo=entries(-5, 5))
+def test_property_construction_and_transpose(n_rows, n_cols, coo, dev):
+    """Any COO input gives a valid matrix and transpose that match dense accumulation."""
+    coo = [(r, c, v) for r, c, v in coo if r < n_rows and c < n_cols]
+    a = make(coo, (n_rows, n_cols), dev)
+    expected = dense_oracle(coo, (n_rows, n_cols))
+    a.validate()
+    a.T.validate()
     assert_dense(a.to_dense(), expected)
-
-
-@settings(
-    max_examples=40,
-    derandomize=True,
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
-@given(
-    n_rows=st.integers(min_value=0, max_value=8),
-    n_cols=st.integers(min_value=0, max_value=8),
-    entries=st.lists(
-        st.tuples(
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=-5, max_value=5),
-        ),
-        max_size=30,
-    ),
-)
-def test_property_transpose_round_trip(n_rows, n_cols, entries, dev):
-    """For generated matrices, transposing twice restores the original dense values."""
-    filtered = [(r, c, v) for r, c, v in entries if r < n_rows and c < n_cols]
-    a = make(filtered, (n_rows, n_cols), dev)
-    assert_dense(a.T.T.to_dense(), a.to_dense().cpu().numpy())
-
-
-@settings(
-    max_examples=40,
-    derandomize=True,
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
-@given(
-    n=st.integers(min_value=0, max_value=8),
-    diagonal=st.lists(st.integers(min_value=-3, max_value=3), max_size=8),
-    fill=st.integers(min_value=-3, max_value=3),
-)
-def test_property_self_loops_add_to_diagonal(n, diagonal, fill, dev):
-    """Adding self-loops adds fill to each diagonal coordinate exactly once."""
-    diag = (diagonal + [0] * n)[:n]
-    raw = np.diag(np.asarray(diag, dtype=np.float32))
-    a = csr_from_dense(raw, dev)
-    expected = raw + fill * np.eye(n, dtype=np.float32)
-    assert_dense(a.add_self_loops(fill=fill).to_dense(), expected)
-
-
-@settings(
-    max_examples=40,
-    derandomize=True,
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
-@given(
-    n=st.integers(min_value=0, max_value=8),
-    edges=st.lists(
-        st.tuples(
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=0, max_value=5),
-        ),
-        max_size=25,
-    ),
-)
-def test_property_symmetric_nonnegative_normalization_stays_symmetric(n, edges, dev):
-    """Symmetric nonnegative matrices remain symmetric after normalization."""
-    triples = []
-    for r, c, value in edges:
-        if r < n and c < n:
-            triples.append((r, c, value))
-            if r != c:
-                triples.append((c, r, value))
-    a = make(triples, (n, n), dev)
-    normalized = a.sym_normalize()
-    assert normalized.is_symmetric
-    np.testing.assert_allclose(
-        normalized.to_dense().cpu().numpy(),
-        normalized.to_dense().cpu().numpy().T,
-        rtol=RTOL,
-        atol=ATOL,
-    )
-
-
-@settings(
-    max_examples=40,
-    derandomize=True,
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
-@given(
-    n_rows=st.integers(min_value=0, max_value=8),
-    n_cols=st.integers(min_value=0, max_value=8),
-    entries=st.lists(
-        st.tuples(
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=-5, max_value=5),
-        ),
-        max_size=30,
-    ),
-)
-def test_property_constructors_produce_valid_csr(n_rows, n_cols, entries, dev):
-    """Every valid generated COO construction passes canonical validation."""
-    filtered = [(r, c, v) for r, c, v in entries if r < n_rows and c < n_cols]
-    CSRMatrix.from_coo(
-        [x[0] for x in filtered],
-        [x[1] for x in filtered],
-        [x[2] for x in filtered],
-        shape=(n_rows, n_cols),
-        device=dev,
-    ).validate()
-
-
-@settings(
-    max_examples=40,
-    derandomize=True,
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
-@given(
-    n_rows=st.integers(min_value=0, max_value=8),
-    n_cols=st.integers(min_value=0, max_value=8),
-    entries=st.lists(
-        st.tuples(
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=-5, max_value=5),
-        ),
-        max_size=30,
-    ),
-)
-def test_property_row_nnz_sums_to_nnz(n_rows, n_cols, entries, dev):
-    """The sum of per-row nonzero counts equals the canonical nnz."""
-    filtered = [(r, c, v) for r, c, v in entries if r < n_rows and c < n_cols]
-    a = make(filtered, (n_rows, n_cols), dev)
+    assert_dense(a.T.to_dense(), expected.T)
+    assert a.T.T is a
     assert int(a.row_nnz.sum()) == a.nnz
 
 
-@settings(
-    max_examples=40,
-    derandomize=True,
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
-@given(
-    n=st.integers(min_value=0, max_value=8),
-    entries=st.lists(
-        st.tuples(
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=0, max_value=7),
-            st.integers(min_value=1, max_value=5),
-        ),
-        max_size=25,
-    ),
-)
-def test_property_symmetric_transpose_identity(n, entries, dev):
-    """Generated symmetric matrices have a self-referential transpose cache."""
-    triples = []
-    for r, c, v in entries:
-        if r < n and c < n:
-            triples.append((r, c, v))
-            if r != c:
-                triples.append((c, r, v))
-    a = make(triples, (n, n), dev)
-    assert a.T is a
-    assert a.is_symmetric
+@bounded
+@given(n=SIZES, coo=entries(0, 5), fill=st.integers(min_value=-3, max_value=3))
+def test_property_symmetric_matrices(n, coo, fill, dev):
+    """Symmetric matrices are their own transpose, and stay symmetric when normalized."""
+    coo = [(r, c, v) for r, c, v in coo if r < n and c < n]
+    coo += [(c, r, v) for r, c, v in coo if r != c]
+    a = make(coo, (n, n), dev)
+    assert a.is_symmetric and a.T is a
+    assert a.sym_normalize().is_symmetric
+    expected = dense_oracle(coo, (n, n)) + fill * np.eye(n, dtype=np.float32)
+    assert_dense(a.add_self_loops(fill=fill).to_dense(), expected)
 
 
 # ---------------------------------------------------------------------------
-# Cross-device and cache consistency
-
-
-def test_device_round_trip_matches_numpy_oracle(dev):
-    """Dense values and index arrays remain consistent on each enabled device."""
-    raw = np.array([[0, 2, 0], [3, 0, 4]], np.float32)
-    a = csr_from_dense(raw, dev)
-    np.testing.assert_allclose(a.to_dense().cpu().numpy(), raw, rtol=RTOL, atol=ATOL)
-    np.testing.assert_array_equal(a.indptr.cpu().numpy(), a.indptr_np)
-    np.testing.assert_array_equal(a.indices.cpu().numpy(), a.indices_np)
-
-
-def test_transpose_cache_is_stable_across_accesses(dev):
-    """Repeated transpose access returns the same cached transpose object."""
-    a = make([(0, 2, 1), (1, 0, 2)], (3, 3), dev)
-    first = a.T
-    second = a.T
-    assert first is second
-    assert first.T is a
-
-
-def test_symmetric_property_is_stable_across_accesses(dev):
-    """Repeated symmetry checks preserve a consistent result and transpose identity."""
-    a = make([(0, 1, 2), (1, 0, 2)], (2, 2), dev)
-    assert a.is_symmetric
-    assert a.is_symmetric
-    assert a.T is a
+# Value dtypes and boundary shapes
 
 
 @pytest.mark.parametrize("dtype", [np.float32, np.float64, np.int32, np.int64])

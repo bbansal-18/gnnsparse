@@ -46,7 +46,7 @@ Y.sum().backward()  # X.grad is A^T times a matrix of ones
 
 ```bash
 python scripts/download_data.py ml-100k
-python examples/lightgcn_gowalla.py --dataset ml-100k --epochs 60
+python scripts/train_lightgcn.py --dataset ml-100k --epochs 60
 ```
 
 This logs the loss, Recall@20 and NDCG@20 to `runs/`. The defaults are the paper's Gowalla
@@ -158,6 +158,5 @@ Gradients for matrix values (SDDMM), graph attention, neighbor sampling, prebuil
 
 ## Use of AI
 
-Claude Code, Anthropic's AI coding tool, was used throughout development, for the code, tests,
-benchmarks and documentation. The results are checked by the tests and benchmarks described
-above, which anyone can rerun.
+Claude Code, Anthropic's AI coding tool, was used for tests, benchmarks and documentation. The
+results are checked by the tests and benchmarks described above, which anyone can rerun.

@@ -2,10 +2,10 @@
 """Train LightGCN with gnnsparse and log Recall@20 and NDCG@20.
 
     python scripts/download_data.py gowalla
-    python examples/lightgcn_gowalla.py --epochs 1000 --seed 0
+    python scripts/train_lightgcn.py --epochs 1000 --seed 0
 
     python scripts/download_data.py ml-100k
-    python examples/lightgcn_gowalla.py --dataset ml-100k --epochs 60     # under a minute
+    python scripts/train_lightgcn.py --dataset ml-100k --epochs 60     # under a minute
 
 Hyperparameters default to the paper's Gowalla setting. Results go to
 runs/<dataset>-seed<seed>.csv, with the settings and library versions in a .json next to it.

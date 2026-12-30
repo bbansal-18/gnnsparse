@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-SCRIPT = Path(__file__).resolve().parent.parent / "examples" / "lightgcn_gowalla.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "train_lightgcn.py"
 
 
 @pytest.fixture
