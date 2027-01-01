@@ -1,0 +1,18 @@
+{
+ "dataset": "gowalla",
+ "dim": 64,
+ "layers": 3,
+ "lr": 0.001,
+ "weight_decay": 0.0001,
+ "batch_size": 2048,
+ "k": 20,
+ "eval_every": 10,
+ "seed": 1,
+ "epochs": 1000,
+ "device": "cuda",
+ "torch": "2.14.1+cu130",
+ "gnnsparse": "0.1.0",
+ "threads": 1,
+ "machine": "Linux x86_64",
+ "gpu": "Tesla T4"
+}
